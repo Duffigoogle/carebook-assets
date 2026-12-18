@@ -27,6 +27,7 @@ export default function Register() {
   // The "For doctors" link opens this page with ?role=doctor already chosen.
   const [searchParams] = useSearchParams();
   const [values, setValues] = useState({ ...START, role: searchParams.get('role') === 'doctor' ? 'doctor' : 'patient' });
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -93,10 +94,16 @@ export default function Register() {
           </label>
         </>
       )}
-      <label className="field">Password
-        <input name="password" type="password" required minLength="8" autoComplete="new-password" value={values.password} onChange={update} />
+      <div className="field">
+        <label htmlFor="register-password">Password</label>
+        <div className="password-field">
+          <input id="register-password" name="password" type={showPassword ? 'text' : 'password'} required minLength="8" autoComplete="new-password" value={values.password} onChange={update} />
+          <button type="button" className="show-password" onClick={() => setShowPassword(!showPassword)} aria-pressed={showPassword} aria-label={showPassword ? 'Hide password' : 'Show password'}>
+            {showPassword ? 'Hide' : 'Show'}
+          </button>
+        </div>
         <PasswordStrength password={values.password} />
-      </label>
+      </div>
       {error && <p className="error" role="alert">{error}</p>}
       <button className="btn btn-block" disabled={saving}>{saving ? 'Creating account...' : 'Create account'}</button>
       <p className="small center">Already have an account? <Link to="/login">Log in</Link></p>
